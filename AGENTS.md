@@ -50,13 +50,18 @@ Kode Huruf Belakang, Keterangan`.
 
 ## Alur kerja git
 
-- **Branch kerja:** `WIP-KodeBelakang` (jangan langsung commit ke `main`;
-  `main` digabung via merge/PR seperti sebelumnya).
-- **Identitas committer (WAJIB):**
-  `M Alfiyan Syamsuddin <mas@alfiyan.id>`
-  Set di config **lokal repo** (`git config user.name/user.email`), bukan
-  global mesin. Jangan sampai ada commit `alfiyan@invis.hs.ian` (default
-  hostname) yang ter-push.
+- **Branch basis:** `dev` (jangan langsung commit ke `main`; `main` digabung
+  via merge/PR seperti sebelumnya).
+- **Branch fitur:** buat feature branch dari `dev` untuk setiap pekerjaan
+  (mis. `feat/kode-belakang-sumatra`, `docs/agents-dev-workflow`), lalu
+  merge kembali ke `dev`. Jangan mengembangkan fitur langsung di `dev`
+  atau `main`.
+- **Identitas committer:** per kontributor — setiap orang memakai
+  `user.name`/`user.email` git-nya sendiri. Repo ini terbuka untuk
+  contributor lain; jangan memaksa satu identitas untuk semua commit.
+  Pastikan saja identitas yang ter-push bukan default hostname
+  (mis. `alfiyan@invis.hs.ian`) — set di config lokal repo masing-masing
+  (`git config user.name/user.email`).
 - **Commit granular.** Satu commit per kelompok kode depan / perubahan
   bermakna, pesan gaya conventional-commit berbahasa Indonesia, contoh:
   - `feat: lengkapi kode belakang A, B, D, E, F`
@@ -68,10 +73,10 @@ Kode Huruf Belakang, Keterangan`.
   duplikat `Kota+Kode Huruf Depan`, cek baris kosong hanya bila memang belum
   ada di sumber (dan ada keterangannya), lalu jalankan plat uji eksternal
   (di luar repo) di atas.
-- **Push:** `git push origin WIP-KodeBelakang`. Force-push hanya bila
-  mengganti commit sendiri yang belum terpakai orang lain (mis. memperbaiki
-  identitas commit terakhir) — pakai `--force-with-lease`, jangan
-  `--force` polos.
+- **Push:** `git push origin <feature-branch>`. Tanpa force-push untuk
+  perbaikan biasa — cukup commit fix baru. Force-push hanya untuk
+  mengganti commit sendiri yang belum terpakai orang lain, dan hanya
+  dengan `--force-with-lease`, jangan `--force` polos.
 - File bantu sekali pakai (parser, skrip fetch, dump wiki) **jangan**
   di-commit; hapus setelah dipakai. Repo bersih = hanya perubahan data/docs.
 
