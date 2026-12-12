@@ -39,11 +39,6 @@
   }
   input::placeholder { color: #8ea3c2; font-weight: 500; }
   input:focus { border-color: #2563eb; }
-  .contoh { font-size: .8rem; color: #64748b; }
-  .contoh button {
-    font: inherit; color: #1d4ed8; background: none; border: 0; padding: 0;
-    cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
-  }
   .result {
     margin-top: 1.2rem; min-height: 5rem; padding: 1.1rem 1rem;
     border-radius: 16px; background: #f1f5f9; color: #14213d;
@@ -65,13 +60,8 @@
     <p class="sub">Ketik platnya, nama kota/kabupatennya langsung muncul di bawah. Datanya dibaca langsung dari <code>dataplat.csv</code>.</p>
     <form id="form" autocomplete="off">
       <label for="plat">Nomor plat kendaraan</label>
-      <input id="plat" type="text" inputmode="text" placeholder="W 1111 NDU" autofocus
+      <input id="plat" type="text" inputmode="text" placeholder="W 1234 XYZ" autofocus
              aria-label="Nomor plat kendaraan">
-      <div class="contoh">Coba:
-        <button type="button" data-plat="W 1111 NDU">W&nbsp;1111&nbsp;NDU</button> ·
-        <button type="button" data-plat="AD 9478 XT">AD&nbsp;9478&nbsp;XT</button> ·
-        <button type="button" data-plat="W 1968 DZ">W&nbsp;1968&nbsp;DZ</button>
-      </div>
     </form>
     <div id="hasil" class="result" aria-live="polite">
       <span class="err">Hasil akan muncul di sini setelah kamu mengetik plat.</span>
@@ -161,9 +151,6 @@ function escapeHtml(s) {
 
 document.getElementById("form").addEventListener("submit", e => e.preventDefault());
 input.addEventListener("input", () => render(input.value));
-document.querySelectorAll("[data-plat]").forEach(btn => {
-  btn.addEventListener("click", () => { input.value = btn.dataset.plat; render(input.value); input.focus(); });
-});
 
 fetch("dataplat.csv")
   .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
