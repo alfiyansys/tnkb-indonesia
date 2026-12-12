@@ -3,24 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cek Plat Nomor — Daerah Mana?</title>
+<title>Cek Plat Nomor  — Daerah Mana?</title>
 <style>
   /* Satu tema terang eksplisit: teks selalu gelap di atas permukaan terang.
      (Dulu color-scheme gelap membuat teks putih di atas card putih.) */
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    margin: 0; min-height: 100vh;
     padding: 1.5rem 1rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: #e8edf3; color: #14213d;
   }
+  .layout {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 460px 1fr; gap: 1.25rem; align-items: stretch;
+  }
+  @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
   .card {
-    width: min(94vw, 460px); background: #ffffff; color: #14213d;
+    width: 100%; background: #ffffff; color: #14213d;
     border-radius: 24px; padding: 2rem 1.75rem 1.75rem;
     box-shadow: 0 18px 45px rgba(20, 33, 61, .18);
     border: 1px solid #d7dee8; text-align: center;
   }
+  .map-card {
+    background: #ffffff; color: #14213d; border-radius: 24px;
+    border: 1px solid #d7dee8; box-shadow: 0 18px 45px rgba(20, 33, 61, .18);
+    padding: 1.25rem; display: flex; flex-direction: column; gap: .75rem; min-width: 0;
+  }
+  .map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .map-head h2 { margin: 0; font-size: 1.05rem; color: #14213d; }
+  #map-status { font-size: .88rem; color: #475569; }
+  #map-wrap { position: relative; flex: 1; min-height: 420px; background: #f1f5f9; border: 1px solid #dbe3ee; border-radius: 18px; overflow: hidden; }
+  #map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .feature { fill: #dbe3ee; stroke: #ffffff; }
+  .feature.hl-front { fill: #93c5fd; stroke: #1d4ed8; stroke-width: 1.4; }
+  .feature.hl-final { fill: #f59e0b; stroke: #92400e; stroke-width: 1.6; }
+  #map-tip {
+    position: absolute; pointer-events: none; background: #14213d; color: #fff;
+    font-size: .8rem; padding: .35rem .6rem; border-radius: 8px; display: none; z-index: 3;
+  }
+  .map-foot { font-size: .75rem; color: #64748b; line-height: 1.5; }
+  .legend { display: inline-flex; align-items: center; gap: .35rem; margin-right: 1rem; }
+  .sw { width: .85rem; height: .85rem; border-radius: 3px; display: inline-block; border: 1px solid #94a3b8; }
+  .sw-front { background: #93c5fd; } .sw-final { background: #f59e0b; }
   .badge {
     display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em;
     text-transform: uppercase; color: #1d4ed8; background: #dbeafe;
@@ -54,6 +80,7 @@
 </style>
 </head>
 <body>
+<div class="layout">
   <main class="card">
     <span class="badge">TNKB Indonesia</span>
     <h1>Cek Plat Nomor<br>Daerah Mana?</h1>
@@ -68,6 +95,23 @@
     </div>
     <footer>Sumber data: <a href="dataplat.csv">dataplat.csv</a> · Plat uji tidak disimpan di halaman ini.</footer>
   </main>
+
+  <section class="map-card" aria-label="Peta kabupaten kota">
+    <div class="map-head">
+      <h2>Peta Kabupaten/Kota</h2>
+      <span id="map-status">Memuat peta…</span>
+    </div>
+    <div id="map-wrap">
+      <svg id="map" role="img" aria-label="Peta Indonesia per kabupaten kota"></svg>
+      <div id="map-tip"></div>
+    </div>
+    <div class="map-foot">
+      <span class="legend"><span class="sw sw-front"></span>Satu kode depan (mis. AE)</span>
+      <span class="legend"><span class="sw sw-final"></span>Hasil akhir (seri belakang cocok)</span>
+      <span>Batas: <a href="submodules/indonesia-admin-boundaries/processed-data/simplified/03-districts/indonesia_districts.geojson">indonesia_districts.geojson</a> (submodule · <a href="https://github.com/dmxsan/indonesia-admin-boundaries">dmxsan/indonesia-admin-boundaries</a>, sumber BIG).</span>
+    </div>
+  </section>
+</div>
 
 <script>
 // Pola token CSV: "A*"/"N**" -> huruf pertama menentukan; "*A"/"**B" -> huruf terakhir.
@@ -109,6 +153,201 @@ function formatPlate(raw) {
 let ROWS = [];
 const input = document.getElementById("plat");
 const hasil = document.getElementById("hasil");
+const mapStatus = document.getElementById("map-status");
+const mapSvg = document.getElementById("map");
+const mapTip = document.getElementById("map-tip");
+const FEATURE_BY_NAME = new Map();
+let MAP_READY = false;
+
+function normalizeRegionKey(name) {
+  return (name || "").toUpperCase().replace(/^KABUPATEN\s+/, "").replace(/^KOTA\s+/, "").trim();
+}
+function regionMatchKeys(csvKota) {
+  const keys = new Set();
+  const raw = (csvKota || "").toUpperCase().trim();
+  keys.add(normalizeRegionKey(raw));
+  // CSV memakai nama generik untuk sebagian daerah (mis. Malang = Kota Malang).
+  if (!/^KOTA\s/.test(raw) && !/^KABUPATEN\s/.test(raw)) keys.add("KOTA " + normalizeRegionKey(raw));
+  return keys;
+}
+function featureKeys(featureName) {
+  const up = (featureName || "").toUpperCase().trim();
+  const keys = new Set([normalizeRegionKey(up)]);
+  if (/^KOTA\s/.test(up)) keys.add("KOTA " + normalizeRegionKey(up));
+  if (/^KABUPATEN\s/.test(up)) {
+    keys.add("KABUPATEN " + normalizeRegionKey(up));
+    keys.add("KOTA " + normalizeRegionKey(up)); // fallback generik CSV
+  }
+  return keys;
+}
+function featureForCsvKota(csvKota) {
+  const raw = (csvKota || "").toUpperCase().trim();
+  const core = normalizeRegionKey(raw);
+  const wantKota = /^KOTA\s/.test(raw);
+  const wantKab = /^KABUPATEN\s/.test(raw);
+  let exact = null, fallback = null;
+  for (const feature of FEATURE_BY_NAME.values()) {
+    const up = (feature.name || "").toUpperCase().trim();
+    if (normalizeRegionKey(up) !== core) continue;
+    // Format nama tiap dataset GeoJSON beda-beda ("Madiun" vs "Kabupaten Madiun"
+    // vs "Kota Madiun"): awalan hanya untuk prioritas, bukan syarat mutlak.
+    if (!fallback) fallback = feature;
+    if (wantKota && /^KOTA\s/.test(up)) return feature;
+    if (wantKab && /^KABUPATEN\s/.test(up)) return feature;
+    if (wantKab && !/^KOTA\s/.test(up)) exact = exact || feature;
+    if (wantKota && !/^KABUPATEN\s/.test(up)) exact = exact || feature;
+    if (!wantKota && !wantKab && /^KOTA\s/.test(up)) return feature;
+  }
+  return exact || fallback;
+}
+function clearMapHighlight() {
+  mapSvg.querySelectorAll(".feature").forEach(el => {
+    el.classList.remove("hl-front", "hl-final");
+  });
+}
+function applyMapHighlight(frontRows, finalRows) {
+  if (!MAP_READY) return;
+  clearMapHighlight();
+  frontRows.forEach(row => {
+    const f = featureForCsvKota(row.kota);
+    if (f) f.el.classList.add("hl-front");
+  });
+  finalRows.forEach(row => {
+    const f = featureForCsvKota(row.kota);
+    if (f) { f.el.classList.remove("hl-front"); f.el.classList.add("hl-final"); }
+  });
+  const bits = [];
+  if (frontRows.length) bits.push(`${frontRows.length} wilayah kode ini`);
+  if (finalRows.length) bits.push(finalRows.map(r => r.kota).join(", "));
+  mapStatus.textContent = bits.length ? bits.join(" · ") : "Tidak ada wilayah yang menyala.";
+  if (finalRows.length) fitToRows(finalRows, 0.5);        // kode belakang -> kab/kota
+  else if (frontRows.length) fitToRows(frontRows, 0.7);  // kode depan saja -> provinsi
+}
+function updateMapFromPlate(raw) {
+  if (!MAP_READY) return;
+  const p = parsePlate(raw);
+  if (!p || !p.depan) { clearMapHighlight(); resetMapView(); mapStatus.textContent = "Peta kabupaten/kota Indonesia."; return; }
+  const frontRows = ROWS.filter(r => r.depan === p.depan && !isAggregate(r));
+  if (!frontRows.length) { clearMapHighlight(); mapStatus.textContent = `Kode ${p.depan} tidak ada di dataplat.csv.`; return; }
+  if (!p.seri) { applyMapHighlight(frontRows, []); return; }
+  const res = lookup(raw);
+  const finalRows = res.matches ? res.matches.map(m => m.row) : [];
+  applyMapHighlight(frontRows, finalRows);
+}
+
+function resetMapView() {
+  if (!MAP_READY) return;
+  mapSvg.setAttribute("viewBox", `${MAP_BOUNDS[0]} ${MAP_BOUNDS[1]} ${MAP_BOUNDS[2]} ${MAP_BOUNDS[3]}`);
+}
+function fitToRows(rows, padFactor) {
+  if (!MAP_READY) return;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  let found = false;
+  rows.forEach(row => {
+    const f = featureForCsvKota(row.kota);
+    if (!f || !f.bounds) return;
+    found = true;
+    const b = f.bounds; // [minLon, minY, maxLon, maxY] dengan y=-lat
+    minX = Math.min(minX, b[0]); minY = Math.min(minY, b[1]);
+    maxX = Math.max(maxX, b[2]); maxY = Math.max(maxY, b[3]);
+  });
+  if (!found) return;
+  const pf = (typeof padFactor === "number") ? padFactor : 0.5;
+  const padX = Math.max(0.3, (maxX - minX) * pf);
+  const padY = Math.max(0.3, (maxY - minY) * pf);
+  minX -= padX; maxX += padX; minY -= padY; maxY += padY;
+  // Samakan aspek viewBox dengan kontainer agar tidak menyusut jadi strip.
+  const wrap = document.getElementById("map-wrap");
+  const cw = wrap.clientWidth || MAP_BOUNDS[2] * 10;
+  const ch = wrap.clientHeight || MAP_BOUNDS[3] * 10;
+  const targetAspect = cw / ch;
+  let w = maxX - minX, h = maxY - minY;
+  const aspect = w / h;
+  if (aspect < targetAspect) { const nw = h * targetAspect; const cx = (minX + maxX) / 2; minX = cx - nw / 2; maxX = cx + nw / 2; }
+  else { const nh = w / targetAspect; const cy = (minY + maxY) / 2; minY = cy - nh / 2; maxY = cy + nh / 2; }
+  mapSvg.setAttribute("viewBox", `${minX} ${minY} ${Math.max(0.05, maxX-minX)} ${Math.max(0.05, maxY-minY)}`);
+}
+function pathFromCoords(coords, type, project) {
+  let d = "";
+  function ring(points) {
+    points.forEach((pt, i) => {
+      const [x, y] = project(pt[0], pt[1]);
+      d += (i === 0 ? "M" : "L") + x.toFixed(4) + "," + y.toFixed(4);
+    });
+    d += "Z";
+  }
+  if (type === "Polygon") coords.forEach(ring);
+  else if (type === "MultiPolygon") coords.forEach(poly => poly.forEach(ring));
+  return d;
+}
+let MAP_BOUNDS = [95, -11, 141, 6]; // [minLon, minY(-lat), width, height] diisi buildMap
+// Submodule dmxsan memakai properti KDPKAB/WADMKK; file lama kami memakai code/name.
+function normalizeGeoJson(data) {
+  const features = (data.features || []).map(f => {
+    const p = f.properties || {};
+    return {
+      type: "Feature",
+      properties: {
+        code: p.code || p.KDPKAB || "",
+        name: p.name || p.WADMKK || p.WADMPR || ""
+      },
+      geometry: f.geometry
+    };
+  }).filter(f => f.properties.code && f.geometry);
+  return { type: "FeatureCollection", features };
+}
+function buildMap(geojson) {
+  const features = geojson.features || [];
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  function visit(coords) {
+    if (typeof coords[0] === "number") {
+      minX = Math.min(minX, coords[0]); maxX = Math.max(maxX, coords[0]);
+      const y = -coords[1];
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    } else coords.forEach(visit);
+  }
+  features.forEach(f => visit(f.geometry.coordinates));
+  MAP_BOUNDS = [minX, minY, maxX - minX, maxY - minY];
+  mapSvg.setAttribute("viewBox", `${MAP_BOUNDS.join(" ")}`);
+  mapSvg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  const NS = "http://www.w3.org/2000/svg";
+  const project = (lon, lat) => [lon, -lat];
+  features.forEach(f => {
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", pathFromCoords(f.geometry.coordinates, f.geometry.type, project));
+    path.setAttribute("class", "feature");
+    path.setAttribute("vector-effect", "non-scaling-stroke");
+    // bounds per fitur dalam koordinat yang sama (lon, -lat)
+    let fMinX = Infinity, fMinY = Infinity, fMaxX = -Infinity, fMaxY = -Infinity;
+    (function visit2(coords) {
+      if (typeof coords[0] === "number") {
+        fMinX = Math.min(fMinX, coords[0]); fMaxX = Math.max(fMaxX, coords[0]);
+        const y = -coords[1];
+        fMinY = Math.min(fMinY, y); fMaxY = Math.max(fMaxY, y);
+      } else coords.forEach(visit2);
+    })(f.geometry.coordinates);
+    const rec = { code: f.properties.code, name: f.properties.name, el: path, bounds: [fMinX, fMinY, fMaxX, fMaxY] };
+    FEATURE_BY_NAME.set(f.properties.code, rec);
+    const wrap = document.getElementById("map-wrap");
+    path.addEventListener("mousemove", ev => {
+      const r = wrap.getBoundingClientRect();
+      mapTip.textContent = rec.name;
+      mapTip.style.display = "block";
+      mapTip.style.left = (ev.clientX - r.left + 10) + "px";
+      mapTip.style.top = (ev.clientY - r.top + 10) + "px";
+    });
+    path.addEventListener("mouseleave", () => { mapTip.style.display = "none"; });
+    mapSvg.appendChild(path);
+  });
+  MAP_READY = true;
+  mapStatus.textContent = "Peta kabupaten/kota Indonesia.";
+  updateMapFromPlate(input.value);
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => updateMapFromPlate(input.value), 200);
+  });
+}
 
 function isAggregate(row) {
   return /\bprovinsi\b|\bpulau\b|^dki\b/i.test(row.keterangan || "");
@@ -176,7 +415,13 @@ input.addEventListener("input", () => {
     input.setSelectionRange(len, len);
   }
   render(input.value);
+  updateMapFromPlate(input.value);
 });
+
+fetch("submodules/indonesia-admin-boundaries/processed-data/simplified/03-districts/indonesia_districts.geojson")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(data => buildMap(normalizeGeoJson(data)))
+  .catch(() => { mapStatus.textContent = "Gagal memuat peta kabupaten/kota."; });
 
 fetch("dataplat.csv")
   .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
@@ -207,6 +452,13 @@ fetch("dataplat.csv")
     if (q) { input.value = q; render(q); }
   })
   .catch(() => { hasil.innerHTML = '<span class="err">Gagal memuat dataplat.csv. Coba muat ulang halaman.</span>'; });
+
+// Hot-reload khusus preview LAN. Di GitHub Pages endpoint ini tidak ada,
+// EventSource gagal diam-diam dan halaman tetap berjalan normal.
+if (["127.0.0.1", "localhost", "192.168.25.103"].includes(location.hostname)) {
+  const es = new EventSource("/__reload");
+  es.onmessage = (ev) => { if (ev.data === "reload") location.reload(); };
+}
 </script>
 </body>
 </html>
