@@ -86,14 +86,14 @@ Blitar,AG,"I*,K**,L*,M*,O**,P**",
 Nganjuk,AG,"U*,V**,W*,X*",
 Tulungagung,AG,"R**,S*,T*",
 Trenggalek,AG,"Y**,Z*",
-Pulau Timor,DH,,
-Kupang,DH,,
-Bali,DK,,
-Pulau Lombok,DR,,
-Mataram,DR,,
-Pulau Sumbawa,EA,,
-Pulau Flores,EB,,
-Pulau Sumba,ED,,
+Pulau Timor,DH,"A*,H*,K*,B*,L*,N*,C*,D*,M*,E*,T*,F*,G*,J*",Pulau Timor
+Kupang,DH,"A*,H*,K*",
+Bali,DK,"A**,B**,C*,D*,E*,I*,X*,F**,J*,O*,Q*,G**,H*,K**,L*,M**,N*,P*,R*,S**,T*,U**,V*,W*,Z*",Provinsi Bali
+Pulau Lombok,DR,"A*,B*,C*,D*,E*,F*,N*,O*,P*,R*,X*,G*,M*,H*,J*,K*,T*,W*,L*,Q*,Y*,S*,U*,V*,Z*",Pulau Lombok
+Mataram,DR,"A*,B*,C*,D*,E*,F*,N*,O*,P*,R*,X*",
+Pulau Sumbawa,EA,"A*,C*,D*,E*,F*,P*,H*,K*,L*,S*,M*,N*,Q*,R*,T*,W*,X*,Y*,Z*",Pulau Sumbawa
+Pulau Flores,EB,"A*,B*,C*,D*,E*,F*,G*,H*,J*,K*,P*",Pulau Flores
+Pulau Sumba,ED,"A*,B*,C*,D*",Pulau Sumba
 Banjarmasin,DA,,
 Singkawang,KB,,
 Pontianak,KB,,
