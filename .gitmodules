@@ -1,0 +1,3 @@
+[submodule "submodules/indonesia-admin-boundaries"]
+	path = submodules/indonesia-admin-boundaries
+	url = https://github.com/dmxsan/indonesia-admin-boundaries.git
