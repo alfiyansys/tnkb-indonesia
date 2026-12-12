@@ -1,20 +1,20 @@
 Kota,Kode Huruf Depan,Kode Huruf Belakang,Keterangan
-Banten,A,,
-Cilegon,A,,
-Serang,A,,
-Pandeglang,A,,
-Jakarta,B,,
-Depok,B,,
-Tangerang,B,,
-Bekasi,B,,
-Bandung,D,,
-Cirebon,E,,
-Majalengka,E,,
-Indramayu,E,,
-Kuningan,E,,
-Bogor,F,,
-Cianjur,F,,
-Sukabumi,F,,
+Banten,A,"A**,B*,C*,D*,E*,F*,G*,H*,I*,J*,K*,L*,M*,N*,O*,P*,Q*,R*,S*,T*,U*,V**,W**,X**,Y*,Z*",Provinsi Banten
+Cilegon,A,"R*,S*,T*,U*",
+Serang,A,"A**,B*,C*,D*",Kota Serang
+Pandeglang,A,"J*,K*,L*,M*",
+Jakarta,B,"P**,U**,B**,S**,R**,T**",DKI Jakarta
+Depok,B,"E**,Z**",Samsat Depok I & II
+Tangerang,B,"C**,V**",Kota Tangerang (Samsat Cikokol & Ciledug)
+Bekasi,B,K**,Kota Bekasi
+Bandung,D,"A**,B*,C*,D*,E*,F*,G*,H*,I*,J*,K*,L*,M*,N*,O*,P*,Q*,R*",Kota Bandung
+Cirebon,E,"A*,B**,C*,D*,E*,F*,G*",
+Majalengka,E,"U**,V*,W*,X*",
+Indramayu,E,"P**,Q**,R*,S*,T*",
+Kuningan,E,"Y**,Z**",
+Bogor,F,"A**,B*,C*,D*,E*",Kota Bogor
+Cianjur,F,"W**,X*,Y*,Z*",
+Sukabumi,F,"O*,S**,T**",Kota Sukabumi
 Pekalongan,G,,
 Pemalang,G,,
 Batang,G,,
