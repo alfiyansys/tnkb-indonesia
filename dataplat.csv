@@ -94,18 +94,18 @@ Mataram,DR,"A*,B*,C*,D*,E*,F*,N*,O*,P*,R*,X*",
 Pulau Sumbawa,EA,"A*,C*,D*,E*,F*,P*,H*,K*,L*,S*,M*,N*,Q*,R*,T*,W*,X*,Y*,Z*",Pulau Sumbawa
 Pulau Flores,EB,"A*,B*,C*,D*,E*,F*,G*,H*,J*,K*,P*",Pulau Flores
 Pulau Sumba,ED,"A*,B*,C*,D*",Pulau Sumba
-Banjarmasin,DA,,
-Singkawang,KB,,
-Pontianak,KB,,
-Palangkaraya,KH,,
-Kotawaringin,KH,,
-Barito,KH,,
-Balikpapan,KT,,
-Kutai Kartanegara,KT,,
-Samarinda,KT,,
-Bontang,KT,,
-Kutai,KT,,
-Kalimantan Utara,KU,,
+Banjarmasin,DA,"A**,C*,I*,J*,N*,S*,V*",
+Singkawang,KB,"C*,Y*",
+Pontianak,KB,"A*,H*,O*,Q*,S**,W*",
+Palangkaraya,KH,"A*,Q*,T*,Y*",
+Kotawaringin,KH,"F*,L*,W*,G*,V*",Kotawaringin Timur & Barat
+Barito,KH,"D*,E*,K*","Barito Selatan, Utara & Timur"
+Balikpapan,KT,"A**,H*,K*,L*,Y*,Z*",
+Kutai Kartanegara,KT,"C**,J*,O*,S*,U*",
+Samarinda,KT,"B**,F*,I*,M*,N*,S*,W*",
+Bontang,KT,"D**,Q*",
+Kutai,KT,"C**,J*,O*,S*,U*,R**,P**","Kutai Kartanegara, Timur & Barat"
+Kalimantan Utara,KU,"A*,B*,G*,J*,H*,N*,P*,S*",Provinsi Kalimantan Utara
 Manado,DB,,
 Bolaang Mongondow,DB,,
 Minahasa,DB,,
