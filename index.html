@@ -89,6 +89,23 @@ function parsePlate(raw) {
   return { depan: m[1], angka: m[2], seri: m[3] };
 }
 
+// Format otomatis: "W1234XYZ" -> "W 1234 XYZ". Spasi yang diketik manual
+// dinormalisasi ke posisi standar (setelah kode depan & setelah angka).
+// Kode depan di dataplat.csv maks 2 huruf, jadi ambang angka mulai di digit ke-3.
+function formatPlate(raw) {
+  const s = (raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!s) return "";
+  let i = 0;
+  while (i < s.length && /[A-Z]/.test(s[i])) i++;
+  const letters = s.slice(0, i);
+  const rest = s.slice(i);
+  let j = 0;
+  while (j < rest.length && /\d/.test(rest[j])) j++;
+  const digits = rest.slice(0, j);
+  const tail = rest.slice(j);
+  return [letters, digits, tail].filter(Boolean).join(" ");
+}
+
 let ROWS = [];
 const input = document.getElementById("plat");
 const hasil = document.getElementById("hasil");
@@ -150,7 +167,16 @@ function escapeHtml(s) {
 }
 
 document.getElementById("form").addEventListener("submit", e => e.preventDefault());
-input.addEventListener("input", () => render(input.value));
+input.addEventListener("input", () => {
+  const formatted = formatPlate(input.value);
+  if (formatted !== input.value) {
+    input.value = formatted;
+    // Posisikan kursor di akhir agar mengetik berikutnya tetap di ujung.
+    const len = input.value.length;
+    input.setSelectionRange(len, len);
+  }
+  render(input.value);
+});
 
 fetch("dataplat.csv")
   .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
