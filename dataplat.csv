@@ -61,7 +61,7 @@ Pasaman,BA,D**,
 Tanah Datar,BA,E**,
 Padang Pariaman,BA,F**,
 Pesisir Selatan,BA,"G**,I*",
-Solok,BA,H**,
+Solok,BA,"H**,P**",
 Sawahlunto,BA,J**,
 Sijunjung,BA,K**,
 Bukittinggi,BA,L**,
@@ -161,23 +161,33 @@ Jakarta,B,"P**,U**,B**,S**,R**,T**",DKI Jakarta
 Depok,B,"E**,Z**",Samsat Depok I & II
 Tangerang,B,"C**,V**",Kota Tangerang (Samsat Cikokol & Ciledug)
 Bekasi,B,K**,Kota Bekasi
+Kabupaten Bekasi,B,"F**,Y**",DKI Jakarta & Jawa Barat
 Bandung,D,"A**,B*,C*,D*,E*,F*,G*,H*,I*,J*,K*,L*,M*,N*,O*,P*,Q*,R*",Kota Bandung
+Cimahi,D,"S**,T*",Eks Karesidenan Priangan (Jawa Barat)
+Bandung Barat,D,"U**,X**",Eks Karesidenan Priangan (Jawa Barat)
+Kabupaten Bandung,D,"V**,W*,Y**,Z**",Eks Karesidenan Priangan (Jawa Barat)
 Cirebon,E,"A*,B**,C*,D*,E*,F*,G*",
 Majalengka,E,"U**,V*,W*,X*",
 Indramayu,E,"P**,Q**,R*,S*,T*",
 Kuningan,E,"Y**,Z**",
+Kabupaten Cirebon,E,"H**,I*,J*,K*,L*,M**,N*,O*",Eks Karesidenan Cirebon (Jawa Barat)
 Bogor,F,"A**,B*,C*,D*,E*",Kota Bogor
 Cianjur,F,"W**,X*,Y*,Z*",
-Sukabumi,F,"O*,S**,T**",Kota Sukabumi
+Kota Sukabumi,F,"O*,S**,T**",Kota Sukabumi
+Kabupaten Bogor,F,"F**,G*,H*,I*,J*,K*,L*,M*,N*,P*,R*",Eks Karesidenan Bogor (Jawa Barat)
+Kabupaten Sukabumi,F,"Q*,U**,V*",Eks Karesidenan Bogor (Jawa Barat)
 Pekalongan,G,"*A,*H,*S",
 Pemalang,G,"**D,*I,*M,*W",
 Batang,G,"**C,*L,*V",
 Tegal,G,"**E,*N,*Y",
 Brebes,G,"**G,*J,*R,*U",
+Kabupaten Pekalongan,G,"**B,*K,*O,*T",Eks Karesidenan Pekalongan (Jawa Tengah)
+Kabupaten Tegal,G,"**F,*P,*Q,*Z",Eks Karesidenan Pekalongan (Jawa Tengah)
 Semarang,H,"**A,*F,**G,*H,*P,*Q,*R,*S,**W,*Y,*Z",
 Kendal,H,"**D,*M,*U",
 Salatiga,H,"**B,*K,*O,*T",
 Demak,H,"**E,*J,*N",
+Kabupaten Semarang,H,"**C,*I,*L,*V",Eks Karesidenan Semarang (Jawa Tengah)
 Pati,K,"**A,*G,*H,*S,*U",
 Jepara,K,"**C,*L,*Q,*V",
 Kudus,K,"**B,*K,*O,*R,*T",
@@ -193,6 +203,10 @@ Malang,N,"A**,B**,C**,D**",Kota Malang
 Pasuruan,N,"V**,W**,X*",Kota Pasuruan
 Probolinggo,N,"P**,Q**,R*",Kota Probolinggo
 Lumajang,N,"U*,Y**,Z*",
+Kabupaten Malang,N,"E**,F**,G**,H**,I*",Eks Karesidenan Malang (Jawa Timur)
+Kota Batu,N,"J*,K*,L*",Eks Karesidenan Malang (Jawa Timur)
+Kabupaten Probolinggo,N,"M*,N**,O*",Eks Karesidenan Malang (Jawa Timur)
+Kabupaten Pasuruan,N,T**,Eks Karesidenan Malang (Jawa Timur)
 Bondowoso,P,"A*,B*,C*",
 Jember,P,"G*,H*,I*,J*,K*,L*,M*,N*,O*,P*",
 Situbondo,P,"D*,E*,F*",
@@ -206,6 +220,7 @@ Tuban,S,"E*,F*,G*,H*,I*",
 Mojokerto,S,"N**,P*,Q*,R*",Berubah menjadi W per Agustus 2021
 Lamongan,S,"J**,K*,L*,M*",
 Jombang,S,"O**,W**,X*,Y*,Z*",Berubah menjadi W per Agustus 2021
+Kota Mojokerto,S,"S*,T*,U*,V*",Eks Karesidenan Surabaya (Jawa Timur)
 Purwakarta,T,"A*,B*,C*,I*,J*",
 Karawang,T,"D*,E*,F*,G*,H*,K*,L*,M*,N*,O*,P*,Q*,R*,S*",
 Subang,T,"T**,U*,V*,W*,X*,Y*,Z*",
@@ -217,11 +232,13 @@ Tasikmalaya,Z,"H**,I*,J*,K*,L*,M*",
 Pangandaran,Z,U*,
 Ciamis,Z,"T**,V*,W*",
 Banjar,Z,"X*,Y*,Z*",
+Kabupaten Tasikmalaya,Z,"N*,O*,P*,Q*,R*,S*",Eks Karesidenan Priangan (Jawa Barat)
 Magelang,AA,"*A,*H,*S,*U",
 Purwerejo,AA,"**C,*L,*Q,*V",Purworejo
 Temanggung,AA,"**E,*N,*Y",
 Kebumen,AA,"**D,*J,**M,*W",
 Wonosobo,AA,"**F,*P,*Z",
+Kabupaten Magelang,AA,"**B,*G,*K,*O,*T",Eks Karesidenan Kedu (Jawa Tengah)
 DI Yogyakarta,AB,"A*,F*,H*,I*,S*,B**,G*,J*,K*,T*,C*,L*,O*,P*,V*,D*,M*,R*,W*,E**,N*,Q*,U*,X*,Y*,Z*",Provinsi DI Yogyakarta
 Surakarta,AD,"**A,*H,*S,*U",
 Sukoharjo,AD,"**B,*K,*O,*T",
@@ -241,54 +258,193 @@ Blitar,AG,"I*,K**,L*,M*,O**,P**",
 Nganjuk,AG,"U*,V**,W*,X*",
 Tulungagung,AG,"R**,S*,T*",
 Trenggalek,AG,"Y**,Z*",
+Kabupaten Kediri,AG,"E**,F*,G*,H*,J*,O*",Eks Karesidenan Kediri (Jawa Timur)
+Kota Blitar,AG,"K**,N*,Q*",Eks Karesidenan Kediri (Jawa Timur)
 Pulau Timor,DH,"A*,H*,K*,B*,L*,N*,C*,D*,M*,E*,T*,F*,G*,J*",Pulau Timor
-Kupang,DH,"A*,H*,K*",
+Kupang,DH,"A*,B*,H*,K*,L*,N*",
+Timor Tengah Selatan,DH,C*,
+Timor Tengah Utara,DH,"D*,M*",
+Belu,DH,"E*,T*",
+Sabu Raijua,DH,F*,
+Rote Ndao,DH,G*,
+Malaka,DH,J*,
 Bali,DK,"A**,B**,C*,D*,E*,I*,X*,F**,J*,O*,Q*,G**,H*,K**,L*,M**,N*,P*,R*,S**,T*,U**,V*,W*,Z*",Provinsi Bali
+Kota Denpasar,DK,"A**,B**,C*,D*,E*,I*,X*",
+Badung,DK,"F**,J*,O*,Q*",
+Tabanan,DK,"G**,H*",
+Gianyar,DK,"K**,L*",
+Klungkung,DK,"M**,N*",
+Bangli,DK,"P*,R*",
+Karangasem,DK,"S**,T*",
+Buleleng,DK,"U**,V*",
+Jembrana,DK,"W*,Z*",
 Pulau Lombok,DR,"A*,B*,C*,D*,E*,F*,N*,O*,P*,R*,X*,G*,M*,H*,J*,K*,T*,W*,L*,Q*,Y*,S*,U*,V*,Z*",Pulau Lombok
 Mataram,DR,"A*,B*,C*,D*,E*,F*,N*,O*,P*,R*,X*",
+Lombok Utara,DR,"D*,G*,M*",
+Lombok Barat,DR,"H*,J*,K*,T*,W*",
+Lombok Timur,DR,"L*,Q*,Y*",
+Lombok Tengah,DR,"S*,U*,V*,Z*",
 Pulau Sumbawa,EA,"A*,C*,D*,E*,F*,P*,H*,K*,L*,S*,M*,N*,Q*,R*,T*,W*,X*,Y*,Z*",Pulau Sumbawa
+Sumbawa,EA,"A*,C*,D*,E*,F*,P*",
+Sumbawa Barat,EA,"H*,K*",
+Kota Bima,EA,"L*,S*,W*,X*,Y*,Z*",
+Dompu,EA,"M*,N*,Q*,R*,T*",
 Pulau Flores,EB,"A*,B*,C*,D*,E*,F*,G*,H*,J*,K*,P*",Pulau Flores
+Ende,EB,A*,
+Sikka,EB,B*,
+Flores Timur,EB,C*,
+Ngada,EB,D*,
+Manggarai,EB,E*,
+Lembata,EB,F*,
+Manggarai Barat,EB,G*,
+Nagekeo,EB,H*,
+Alor,EB,"J*,K*",
+Manggarai Timur,EB,P*,
 Pulau Sumba,ED,"A*,B*,C*,D*",Pulau Sumba
+Sumba Timur,ED,A*,
+Sumba Barat,ED,B*,
+Sumba Barat Daya,ED,C*,
+Sumba Tengah,ED,D*,
 Banjarmasin,DA,"A**,C*,I*,J*,N*,S*,V*",
+Banjar,DA,"B**,O*,Q*",
+Hulu Sungai Selatan,DA,D**,
+Hulu Sungai Tengah,DA,E**,
+Hulu Sungai Utara,DA,F**,
+Kota Baru,DA,G**,
+Tabalong,DA,"H**,U**",
+Tapin,DA,K**,
+Tanah Laut,DA,L**,
+Barito Kuala,DA,M**,
+Kota Banjarbaru,DA,"P**,R*,W*",
+Balangan,DA,Y**,
+Tanah Bumbu,DA,Z**,
 Singkawang,KB,"C*,Y*",
 Pontianak,KB,"A*,H*,O*,Q*,S**,W*",
+Mempawah,KB,B*,
+Sanggau,KB,"D*,U*",
+Sintang,KB,E*,
+Kapuas Hulu,KB,F*,
+Ketapang,KB,G*,
+Melawi,KB,J*,
+Bengkayang,KB,K*,
+Landak,KB,L*,
+Kubu Raya,KB,"M**,N*",
+Sambas,KB,"P**,T*",
+Sekadau,KB,V*,
+Kayong Utara,KB,Z*,
 Palangkaraya,KH,"A*,Q*,T*,Y*",
 Kotawaringin,KH,"F*,L*,W*,G*,V*",Kotawaringin Timur & Barat
 Barito,KH,"D*,E*,K*","Barito Selatan, Utara & Timur"
+Kapuas,KH,"B*,C*,U*",
+Barito Selatan,KH,D*,
+Barito Utara,KH,E*,
+Kotawaringin Timur,KH,"F*,L*,W*",
+Kotawaringin Barat,KH,"G*,V*",
+Gunung Mas,KH,H*,
+Pulang Pisau,KH,J*,
+Barito Timur,KH,K*,
+Murung Raya,KH,M*,
+Katingan,KH,N*,
+Seruyan,KH,P*,
+Lamandau,KH,R*,
+Sukamara,KH,S*,
 Balikpapan,KT,"A**,H*,K*,L*,Y*,Z*",
 Kutai Kartanegara,KT,"C**,J*,O*,S*,U*",
 Samarinda,KT,"B**,F*,I*,M*,N*,S*,W*",
 Bontang,KT,"D**,Q*",
 Kutai,KT,"C**,J*,O*,S*,U*,R**,P**","Kutai Kartanegara, Timur & Barat"
+Paser,KT,"E**,J*,S*",
+Berau,KT,G**,
+Kutai Timur,KT,"J*,R**,S*",
+Kutai Barat,KT,P**,
+Mahakam Ulu,KT,T*,
+Penajam Paser Utara,KT,V*,
 Kalimantan Utara,KU,"A*,B*,G*,J*,H*,N*,P*,S*",Provinsi Kalimantan Utara
+Bulungan,KU,"A*,B*",
+Kota Tarakan,KU,"G*,J*",
+Tana Tidung,KU,H*,
+Nunukan,KU,"N*,P*",
+Malinau,KU,S*,
 Manado,DB,"A*,L*,M*,R*,T*,V*",
 Bolaang Mongondow,DB,D*,
 Minahasa,DB,"B*,Q*",
 Bitung,DB,"C*,O*",
+Minahasa Selatan,DB,E*,
+Minahasa Utara,DB,"F*,W*",
+Kota Tomohon,DB,G*,
+Bolaang Mongondow Utara,DB,H*,
+Minahasa Tenggara,DB,J*,
+Kota Kotamobagu,DB,K*,
+Bolaang Mongondow Timur,DB,N*,
+Bolaang Mongondow Selatan,DB,P*,
 Mamuju,DC,"A*,G*,L*,P*",
 Polewali Mandar,DC,"C*,N*",
 Majene,DC,"B*,Q*",
+Mamasa,DC,D*,
+Pasangkayu,DC,"E*,X*",
+Mamuju Tengah,DC,F*,
 Makassar,DD,"A**,I*,K**,M*,O*,Q*,R**,S**,U*,V*,X**",
 Takalar,DD,"C**,P**",
 Giwa,DD,"B*,L*,N**,Y**",Gowa
 Bantaeng,DD,F**,
+Gowa,DD,"B*,L*,N**,Y**",
+Maros,DD,"D**,T*",
+Pangkajene dan Kepulauan,DD,"E**,W*",
+Jeneponto,DD,G*,
+Bulukumba,DD,"H*,Z**",
+Selayar,DD,J**,
 Sahinge,DL,A*,Kepulauan Sangihe
 Sitaro,DL,C*,Kepulauan Siau Tagulandang Biaro
 Talaud,DL,B*,Kepulauan Talaud
-Gorontalo,DM,"A*,J*,R*,S*,X*",
+Kepulauan Sangihe,DL,A*,
+Kepulauan Talaud,DL,B*,
+Kepulauan Siau Tagulandang Biaro,DL,C*,
+Gorontalo,DM,"A*,B*,H*,J*,R*,S*,X*",
 Bone Bolango,DM,E*,
+Boalemo,DM,C*,
+Pohuwato,DM,D*,
+Gorontalo Utara,DM,F*,
 Donggala,DN,"B*,J*",
 Palu,DN,"A*,I*,N*,V*,Y*",
 Poso,DN,E*,
+Banggai,DN,"C*,R*",
+Toli-Toli,DN,D*,
+Buol,DN,F*,
+Morowali,DN,G*,
+Banggai Kepulauan,DN,H*,
+Parigi Moutong,DN,"K*,P*",
+Tojo Una-Una,DN,L*,
+Sigi,DN,M*,
+Banggai Laut,DN,Q*,
+Morowali Utara,DN,U*,
 Parepare,DP,"A*,L*,M*",
 Palopo,DP,"E*,T*",
 Pinrang,DP,"D*,R*,S*",
 Luwu,DP,"F*,U*",
+Barru,DP,"B*,O*",
+Sidenreng Rappang,DP,"C*,P*,Q*",
+Luwu Timur,DP,"G*,V*",
+Luwu Utara,DP,"H*,W*",
+Tana Toraja,DP,"J*,Y*",
+Toraja Utara,DP,"K*,Z*",
+Enrekang,DP,"N*,X*",
 Kolaka,DT,*B,
 Konawe,DT,*A,
 Wakatobi,DT,*L,
 Buton,DT,*C,
 Kendari,DT,"*E,*F,*I",
+Muna,DT,*D,
+Kota Baubau,DT,*G,
+Konawe Selatan,DT,*H,
+Kolaka Utara,DT,*J,
+Bombana,DT,*K,
+Konawe Utara,DT,*M,
+Buton Utara,DT,*N,
+Konawe Kepulauan,DT,*O,
+Muna Barat,DT,*R,
+Kolaka Timur,DT,*T,
+Buton Selatan,DT,*W,
+Buton Tengah,DT,*Y,
 Bone,DW,"A*,E*,F*,G*,H*",
 Soppeng,DW,"C*,Q*,Y*",
 Wajo,DW,"B*,L*,M*,N*,O*,P*",
@@ -297,15 +453,29 @@ Maluku,DE,"A*,L*,N*,B*,C*,D*,E*,F*,G*,O*,H*,I*,J*,K*",Provinsi Maluku
 Seran,DE,"G*,O*,H*",Seram Bagian Barat & Timur
 Ambon,DE,"A*,L*,N*",
 Tual,DE,I*,
+Maluku Tengah,DE,B*,
+Maluku Tenggara,DE,C*,
+Buru,DE,D*,
+Kepulauan Tanimbar,DE,E*,
+Kepulauan Aru,DE,F*,
+Seram Bagian Barat,DE,"G*,O*",
+Seram Bagian Timur,DE,H*,
+Maluku Barat Daya,DE,J*,
+Buru Selatan,DE,K*,
 Ternate,DG,"A*,K*,Q*",
 Halmahera,DG,"M*,N*,P*,S*","Halmahera Barat, Utara, Selatan & Tengah"
 Tidore,DG,"B*,L*",Kota Tidore Kepulauan
 Murotai,DG,J*,Pulau Morotai
-Jayapura,PA,"A*,F*,R*",Kota Jayapura
-Mimika,PT,"L*,M*,N*",Papua Tengah (sebelumnya PA)
-Merauke,PS,A*,Papua Selatan (sebelumnya PA)
-Paniai,PT,P*,Papua Tengah (sebelumnya PA)
-Papua Barat,PB,"B*,D*,F*,G*,H*,M*,K*,L*,W*",Provinsi Papua Barat
+Kota Tidore Kepulauan,DG,"B*,L*",
+Pulau Taliabu,DG,H*,
+Pulau Morotai,DG,J*,
+Halmahera Barat,DG,M*,
+Halmahera Utara,DG,N*,
+Halmahera Selatan,DG,P*,
+Kepulauan Sula,DG,R*,
+Halmahera Tengah,DG,S*,
+Halmahera Timur,DG,T*,
+Jayapura,PA,"A*,F*,J*,R*",Kota Jayapura
 Biak Numfor,PA,C*,
 Kepulauan Yapen,PA,L*,
 Waropen,PA,N*,
@@ -313,15 +483,26 @@ Keerom,PA,Q*,
 Sarmi,PA,S*,
 Supiori,PA,U*,
 Mamberamo Raya,PA,X*,
-Asmat,PS,-*,
-Mappi,PS,-*,
-Boven Digoel,PS,V*,
+Mimika,PT,"L*,M*,N*",Papua Tengah (sebelumnya PA)
+Paniai,PT,P*,Papua Tengah (sebelumnya PA)
 Nabire,PT,A*,
 Dogiyai,PT,E*,
 Deiyai,PT,K*,
 Puncak Jaya,PT,S*,
 Intan Jaya,PT,V*,
 Puncak,PT,Y*,
+Merauke,PS,A*,Papua Selatan (sebelumnya PA)
+Asmat,PS,-*,
+Mappi,PS,-*,
+Boven Digoel,PS,V*,
+Papua Barat,PB,"B*,D*,F*,G*,H*,M*,K*,L*,W*",Provinsi Papua Barat
+Teluk Bintuni,PB,B*,
+Pegunungan Arfak,PB,D*,
+Fakfak,PB,F*,
+Manokwari,PB,"G*,H*,M*",
+Kaimana,PB,K*,
+Manokwari Selatan,PB,L*,
+Teluk Wondama,PB,W*,
 Jayawijaya,PG,A*,Papua Pegunungan
 Mamberamo Tengah,PG,-*,Papua Pegunungan
 Pegunungan Bintang,PG,F*,Papua Pegunungan
@@ -330,7 +511,19 @@ Tolikara,PG,N*,Papua Pegunungan
 Lanny Jaya,PG,W*,Papua Pegunungan
 Nduga,PG,X*,Papua Pegunungan
 Yalimo,PG,-*,Papua Pegunungan
-Kota Sorong,PY,A*,Papua Barat Daya
+Merauke,PG,A*,
+Asmat,PG,-*,
+Mappi,PG,-*,
+Boven Digoel,PG,V*,
+Nabire,PG,A*,
+Dogiyai,PG,E*,
+Deiyai,PG,K*,
+Mimika,PG,"L*,M*,N*",
+Paniai,PG,P*,
+Puncak Jaya,PG,S*,
+Intan Jaya,PG,V*,
+Puncak,PG,Y*,
+Kota Sorong,PY,"A*,E*",Papua Barat Daya
 Kabupaten Sorong,PY,E*,Papua Barat Daya
 Raja Ampat,PY,K*,Papua Barat Daya
 Maybrat,PY,M*,Papua Barat Daya
