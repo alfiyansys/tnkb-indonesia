@@ -3,56 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lookup Plat Nomor — Daerah Mana?</title>
+<title>Cek Plat Nomor — Daerah Mana?</title>
 <style>
-  :root { color-scheme: light dark; }
+  /* Satu tema terang eksplisit: teks selalu gelap di atas permukaan terang.
+     (Dulu color-scheme gelap membuat teks putih di atas card putih.) */
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
     margin: 0; min-height: 100vh; display: grid; place-items: center;
     padding: 1.5rem 1rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #f3f4f6; color: #111827;
-  }
-  @media (prefers-color-scheme: dark) {
-    body { background: #111827; color: #f3f4f6; }
-    .card { background: #1f2937; }
-    input { background: #111827; color: #f3f4f6; }
-    .result { background: #111827; }
+    background: #e8edf3; color: #14213d;
   }
   .card {
-    width: min(92vw, 430px); background: #fff;
-    border-radius: 20px; padding: 2rem 1.75rem 1.75rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,.12); text-align: center;
+    width: min(94vw, 460px); background: #ffffff; color: #14213d;
+    border-radius: 24px; padding: 2rem 1.75rem 1.75rem;
+    box-shadow: 0 18px 45px rgba(20, 33, 61, .18);
+    border: 1px solid #d7dee8; text-align: center;
   }
-  h1 { margin: 0 0 .35rem; font-size: 1.35rem; }
-  p.sub { margin: 0 0 1.25rem; opacity: .7; font-size: .9rem; }
+  .badge {
+    display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: #1d4ed8; background: #dbeafe;
+    padding: .3rem .7rem; border-radius: 999px; margin-bottom: .9rem;
+  }
+  h1 { margin: 0 0 .45rem; font-size: 1.5rem; line-height: 1.25; color: #14213d; }
+  p.sub { margin: 0 0 1.4rem; font-size: .93rem; line-height: 1.5; color: #4b5b74; }
   form { display: flex; flex-direction: column; gap: .6rem; }
+  label { font-size: .8rem; font-weight: 600; letter-spacing: .04em; color: #334155; text-align: left; }
   input {
-    width: 100%; padding: .8rem 1rem; font-size: 1.15rem; letter-spacing: .06em;
-    text-transform: uppercase; text-align: center;
-    border: 2px solid #9ca3af; border-radius: 999px; outline: none;
+    width: 100%; padding: .95rem 1.1rem; font-size: 1.3rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; text-align: center;
+    color: #ffffff; background: #14213d;
+    border: 3px solid #14213d; border-radius: 14px; outline: none;
+    box-shadow: inset 0 0 0 2px #ffffff;
   }
+  input::placeholder { color: #8ea3c2; font-weight: 500; }
   input:focus { border-color: #2563eb; }
-  .result {
-    margin-top: 1.1rem; min-height: 4.2rem; padding: 1rem;
-    border-radius: 16px; background: #f3f4f6;
-    font-size: .95rem; line-height: 1.5; text-align: center;
+  .contoh { font-size: .8rem; color: #64748b; }
+  .contoh button {
+    font: inherit; color: #1d4ed8; background: none; border: 0; padding: 0;
+    cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
   }
-  .result .kota { display: block; font-size: 1.35rem; font-weight: 700; }
-  .muted { opacity: .65; font-size: .85rem; }
+  .result {
+    margin-top: 1.2rem; min-height: 5rem; padding: 1.1rem 1rem;
+    border-radius: 16px; background: #f1f5f9; color: #14213d;
+    border: 1px solid #dbe3ee; font-size: .95rem; line-height: 1.55;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem;
+  }
+  .result .kota { font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: #14213d; }
+  .result .meta { font-size: .88rem; color: #475569; }
+  .result .ket { font-size: .85rem; color: #64748b; }
+  .result .err { color: #475569; }
+  footer { margin-top: 1.1rem; font-size: .72rem; color: #94a3b8; }
+  footer a { color: #64748b; }
 </style>
 </head>
 <body>
   <main class="card">
-    <h1>Cek Plat Nomor — Daerah Mana?</h1>
-    <p class="sub">Ketik platnya, kotanya langsung muncul. Data: dataplat.csv</p>
+    <span class="badge">TNKB Indonesia</span>
+    <h1>Cek Plat Nomor<br>Daerah Mana?</h1>
+    <p class="sub">Ketik platnya, nama kota/kabupatennya langsung muncul di bawah. Datanya dibaca langsung dari <code>dataplat.csv</code>.</p>
     <form id="form" autocomplete="off">
-      <input id="plat" type="text" placeholder="W 1111 NDU" autofocus
+      <label for="plat">Nomor plat kendaraan</label>
+      <input id="plat" type="text" inputmode="text" placeholder="W 1111 NDU" autofocus
              aria-label="Nomor plat kendaraan">
+      <div class="contoh">Coba:
+        <button type="button" data-plat="W 1111 NDU">W&nbsp;1111&nbsp;NDU</button> ·
+        <button type="button" data-plat="AD 9478 XT">AD&nbsp;9478&nbsp;XT</button> ·
+        <button type="button" data-plat="W 1968 DZ">W&nbsp;1968&nbsp;DZ</button>
+      </div>
     </form>
     <div id="hasil" class="result" aria-live="polite">
-      <span class="muted">Hasil akan muncul di sini…</span>
+      <span class="err">Hasil akan muncul di sini setelah kamu mengetik plat.</span>
     </div>
+    <footer>Sumber data: <a href="dataplat.csv">dataplat.csv</a> · Plat uji tidak disimpan di halaman ini.</footer>
   </main>
 
 <script>
@@ -110,21 +134,21 @@ function lookup(raw) {
 
 function render(raw) {
   if (!raw.trim()) {
-    hasil.innerHTML = '<span class="muted">Hasil akan muncul di sini…</span>';
+    hasil.innerHTML = '<span class="err">Hasil akan muncul di sini setelah kamu mengetik plat.</span>';
     return;
   }
   const res = lookup(raw);
   if (res.error) {
-    hasil.innerHTML = `<span class="muted">${escapeHtml(res.error)}</span>`;
+    hasil.innerHTML = `<span class="err">${escapeHtml(res.error)}</span>`;
     return;
   }
   const m = res.matches[0];
   const penentu = m.system === "first" ? "huruf pertama" : "huruf terakhir";
   let html = `<span class="kota">${escapeHtml(m.row.kota)}</span>`;
-  html += `<span class="muted">Kode ${escapeHtml(m.row.depan)} · penentu: ${penentu} seri = ${escapeHtml(m.letter)}</span>`;
-  if (m.row.keterangan) html += `<br><span class="muted">${escapeHtml(m.row.keterangan)}</span>`;
+  html += `<span class="meta">Kode ${escapeHtml(m.row.depan)} · penentu: ${penentu} seri = ${escapeHtml(m.letter)}</span>`;
+  if (m.row.keterangan) html += `<span class="ket">${escapeHtml(m.row.keterangan)}</span>`;
   if (res.matches.length > 1) {
-    html += '<br><span class="muted">Alternatif: ' +
+    html += '<span class="ket">Alternatif: ' +
       res.matches.slice(1).map(x => escapeHtml(x.row.kota)).join(", ") + "</span>";
   }
   hasil.innerHTML = html;
@@ -137,6 +161,9 @@ function escapeHtml(s) {
 
 document.getElementById("form").addEventListener("submit", e => e.preventDefault());
 input.addEventListener("input", () => render(input.value));
+document.querySelectorAll("[data-plat]").forEach(btn => {
+  btn.addEventListener("click", () => { input.value = btn.dataset.plat; render(input.value); input.focus(); });
+});
 
 fetch("dataplat.csv")
   .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
@@ -166,7 +193,7 @@ fetch("dataplat.csv")
     const q = new URLSearchParams(location.search).get("plat");
     if (q) { input.value = q; render(q); }
   })
-  .catch(() => { hasil.innerHTML = '<span class="muted">Gagal memuat dataplat.csv. Coba muat ulang halaman.</span>'; });
+  .catch(() => { hasil.innerHTML = '<span class="err">Gagal memuat dataplat.csv. Coba muat ulang halaman.</span>'; });
 </script>
 </body>
 </html>
