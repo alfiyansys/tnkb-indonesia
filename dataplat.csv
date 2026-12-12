@@ -139,16 +139,16 @@ Bone,DW,"A*,E*,F*,G*,H*",
 Soppeng,DW,"C*,Q*,Y*",
 Wajo,DW,"B*,L*,M*,N*,O*,P*",
 Sinjai,DW,"D*,V*,Z*",
-Maluku,DE,,
-Seran,DE,,
-Ambon,DE,,
-Tual,DE,,
-Ternate,DG,,
-Halmahera,DG,,
-Tidore,DG,,
-Murotai,DG,,
-Jayapura,PA,,
-Mimika,PA,,
-Merauke,PA,,
-Paniai,PA,,
-Papua Barat,PB,,
+Maluku,DE,"A*,L*,N*,B*,C*,D*,E*,F*,G*,O*,H*,I*,J*,K*",Provinsi Maluku
+Seran,DE,"G*,O*,H*",Seram Bagian Barat & Timur
+Ambon,DE,"A*,L*,N*",
+Tual,DE,I*,
+Ternate,DG,"A*,K*,Q*",
+Halmahera,DG,"M*,N*,P*,S*","Halmahera Barat, Utara, Selatan & Tengah"
+Tidore,DG,"B*,L*",Kota Tidore Kepulauan
+Murotai,DG,J*,Pulau Morotai
+Jayapura,PA,"A*,F*,R*",
+Mimika,PA,,Belum ada pembagian seri kode belakang (PA) di tabel TNKB roda dua
+Merauke,PA,,Belum ada pembagian seri kode belakang (PA) di tabel TNKB roda dua
+Paniai,PA,,Belum ada pembagian seri kode belakang (PA) di tabel TNKB roda dua
+Papua Barat,PB,"B*,D*,F*,G*,H*,M*,K*,L*,W*",Provinsi Papua Barat
