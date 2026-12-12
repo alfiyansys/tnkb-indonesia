@@ -73,6 +73,13 @@ Kode Huruf Belakang, Keterangan`.
   duplikat `Kota+Kode Huruf Depan`, cek baris kosong hanya bila memang belum
   ada di sumber (dan ada keterangannya), lalu jalankan plat uji eksternal
   (di luar repo) di atas.
+- **Merge WAJIB `--no-ff`.** Setiap merge (feature → `dev`, `dev` → `main`)
+  memakai `git merge --no-ff` agar selalu terlihat sebagai merge commit
+  di graph. Dilarang merge fast-forward biasa. Bila hasil merge ternyata
+  "Already up to date" (branch sumber sudah ancestor target), buat marker
+  merge commit dengan parent ganda (tree target tidak berubah) supaya
+  niat merge-nya tetap tercatat — jangan mengklaim sudah merge bila
+  sebenarnya belum ada merge commit.
 - **Push:** `git push origin <feature-branch>`. Tanpa force-push untuk
   perbaikan biasa — cukup commit fix baru. Force-push hanya untuk
   mengganti commit sendiri yang belum terpakai orang lain, dan hanya
